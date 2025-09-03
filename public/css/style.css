@@ -1,0 +1,336 @@
+:root {
+  --primary: #4361ee;
+  --secondary: #3f37c9;
+  --success: #4cc9f0;
+  --light: #f8f9fa;
+  --dark: #212529;
+  --accent: #7209b7;
+  --gradient-primary: linear-gradient(135deg, #4361ee, #3a0ca3);
+  --gradient-success: linear-gradient(135deg, #4cc9f0, #4895ef);
+  --gradient-accent: linear-gradient(135deg, #7209b7, #560bad);
+  --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 6px 12px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.12);
+  --transition: all 0.3s ease;
+}
+
+body {
+  background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+  font-family: "Poppins", sans-serif;
+  color: #495057;
+  min-height: 100vh;
+}
+
+.navbar {
+  background: var(--gradient-primary) !important;
+  box-shadow: var(--shadow-md);
+  padding: 0.8rem 0;
+}
+
+.navbar-brand {
+  font-weight: 700;
+  font-size: 1.5rem;
+  letter-spacing: 0.5px;
+}
+
+.navbar-brand i {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 0.5rem;
+  border-radius: 8px;
+  margin-right: 0.5rem;
+  transition: var(--transition);
+}
+
+.navbar-brand:hover i {
+  transform: rotate(10deg);
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.nav-link.dropdown-toggle {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+  margin-left: 0.5rem;
+  transition: var(--transition);
+}
+
+.nav-link.dropdown-toggle:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.dropdown-menu {
+  border: none;
+  box-shadow: var(--shadow-lg);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.dropdown-item {
+  transition: var(--transition);
+}
+
+.dropdown-item:hover {
+  background: var(--primary);
+  color: white;
+}
+
+.container {
+  padding-bottom: 2rem;
+}
+
+.nav-tabs {
+  border-bottom: 2px solid rgba(67, 97, 238, 0.15);
+  margin-bottom: 1.5rem;
+}
+
+.nav-tabs .nav-link {
+  border: none;
+  padding: 1rem 1.5rem;
+  font-weight: 500;
+  color: #6c757d;
+  border-radius: 8px 8px 0 0;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.nav-tabs .nav-link::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 3px;
+  background: var(--gradient-primary);
+  transition: var(--transition);
+  transform: translateX(-50%);
+}
+
+.nav-tabs .nav-link:hover {
+  color: var(--primary);
+  background: rgba(67, 97, 238, 0.05);
+}
+
+.nav-tabs .nav-link:hover::before {
+  width: 70%;
+}
+
+.nav-tabs .nav-link.active {
+  background: transparent;
+  color: var(--primary);
+  font-weight: 600;
+  border: none;
+}
+
+.nav-tabs .nav-link.active::before {
+  width: 100%;
+}
+
+.card {
+  border: none;
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+}
+
+.card-header {
+  font-weight: 600;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  background: white;
+  padding: 1rem 1.5rem;
+}
+
+.bg-light {
+  background: white !important;
+}
+
+.card-body {
+  padding: 1.5rem;
+}
+
+.form-label {
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+  color: #495057;
+}
+
+.form-control,
+.form-select {
+  border: 1px solid #e1e5eb;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  transition: var(--transition);
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 0.25rem rgba(67, 97, 238, 0.15);
+}
+
+.super-admin-feature {
+  background: linear-gradient(135deg, #fff9e6 0%, #fff0cc 100%);
+  border-left: 4px solid #ffc107;
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+}
+
+.super-admin-feature h5 {
+  color: #7e6500;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.super-admin-feature h5 i {
+  background: rgba(255, 193, 7, 0.2);
+  padding: 0.5rem;
+  border-radius: 8px;
+  margin-right: 0.5rem;
+}
+
+.form-check-input:checked {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+
+.btn {
+  border-radius: 8px;
+  padding: 0.75rem 1.5rem;
+  font-weight: 500;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.3),
+    transparent
+  );
+  transition: 0.5s;
+}
+
+.btn:hover::before {
+  left: 100%;
+}
+
+.btn-primary {
+  background: var(--gradient-primary);
+  border: none;
+  box-shadow: 0 4px 15px rgba(67, 97, 238, 0.3);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #3a0ca3, #4361ee);
+  box-shadow: 0 6px 20px rgba(67, 97, 238, 0.4);
+  transform: translateY(-2px);
+}
+
+.btn-success {
+  background: var(--gradient-success);
+  border: none;
+  box-shadow: 0 4px 15px rgba(76, 201, 240, 0.3);
+}
+
+.btn-success:hover {
+  background: linear-gradient(135deg, #4895ef, #4cc9f0);
+  box-shadow: 0 6px 20px rgba(76, 201, 240, 0.4);
+  transform: translateY(-2px);
+}
+
+.bg-primary {
+  background: var(--gradient-primary) !important;
+}
+
+.bg-success {
+  background: var(--gradient-success) !important;
+}
+
+.table {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.table th {
+  background: var(--gradient-primary);
+  color: white;
+  font-weight: 500;
+  padding: 1rem;
+  border: none;
+}
+
+.table td {
+  padding: 1rem;
+  vertical-align: middle;
+  border-color: #f1f3f9;
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+  background-color: rgba(67, 97, 238, 0.03);
+}
+
+.table-hover tbody tr {
+  transition: var(--transition);
+}
+
+.table-hover tbody tr:hover {
+  background-color: rgba(67, 97, 238, 0.1);
+  transform: scale(1.01);
+}
+
+hr {
+  opacity: 0.15;
+  margin: 1.5rem 0;
+}
+
+/* Animasi untuk tab content */
+.tab-pane {
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .navbar-brand {
+    font-size: 1.2rem;
+  }
+
+  .nav-tabs .nav-link {
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem;
+  }
+
+  .card-body {
+    padding: 1rem;
+  }
+
+  .super-admin-feature {
+    padding: 1rem;
+  }
+}

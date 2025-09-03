@@ -1,0 +1,16 @@
+# Aktifkan mesin rewrite URL
+RewriteEngine On
+
+# Atur basis rewrite ke direktori saat ini
+RewriteBase /
+
+# Kondisi 1: Abaikan aturan jika request adalah file yang benar-benar ada
+RewriteCond %{REQUEST_FILENAME} !-f
+
+# Kondisi 2: Abaikan aturan jika request adalah direktori yang benar-benar ada
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Aturan: Arahkan SEMUA request lainnya ke index.php
+# [L] berarti ini aturan terakhir.
+# [QSA] berarti 'Query String Append', untuk meneruskan parameter GET (misal: ?search=keyword)
+RewriteRule ^(.*)$ index.php?url=$1 [L,QSA]
