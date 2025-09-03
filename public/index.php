@@ -23,6 +23,8 @@ $router->get('/', ['AuthController', 'showLoginForm']);
 $router->post('/login', ['AuthController', 'loginProcess']);
 $router->get('/logout', ['AuthController', 'logout']);
 $router->post('/surat/keluar/simpan', ['SuratController', 'saveSuratKeluar']);
+// Rute BARU untuk Surat Masuk
+$router->post('/surat/masuk/simpan', ['SuratController', 'saveSuratMasuk']);
 
 // Rute untuk Dashboard
 $router->get('/dashboard', ['SuratController', 'showDashboard']);

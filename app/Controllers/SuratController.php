@@ -7,6 +7,8 @@ require_once __DIR__ . '/../Models/Klasifikasi.php';
 require_once __DIR__ . '/../Models/Opd.php';
 require_once __DIR__ . '/../Models/SuratKeluar.php';
 require_once __DIR__ . '/../Core/helpers.php';
+require_once __DIR__ . '/../Models/SuratMasuk.php';
+
 
 class SuratController {
 
@@ -15,7 +17,7 @@ class SuratController {
      * Method ini menyiapkan semua data yang dibutuhkan oleh view.
      */
     public function showDashboard() {
-        // 1. Pastikan pengguna sudah login, jika belum, lempar ke halaman login
+        // 1. Pastikan pengguna sudah login
         if (!is_logged_in()) {
             redirect('/');
         }
@@ -26,39 +28,36 @@ class SuratController {
             $klasifikasiModel = new Klasifikasi($pdo);
             $opdModel = new Opd($pdo);
             $suratKeluarModel = new SuratKeluar($pdo);
+            $suratMasukModel = new SuratMasuk($pdo); // Model surat masuk sudah siap
 
-            // 3. Siapkan data dasar untuk dikirim ke view
+            // 3. Siapkan data dasar
             $data['title'] = 'Dashboard';
             $data['klasifikasi_list'] = $klasifikasiModel->getAll();
-            $data['riwayat_masuk'] = []; // Masih data dummy untuk sekarang
+            $data['opd_list'] = $opdModel->getAll();
 
-            // 4. Logika untuk mengambil data berdasarkan hak akses (role) pengguna
+            // 4. Ambil data user dari session
             $user_role = $_SESSION['role'];
             $user_opd_id = $_SESSION['opd_id'] ?? null;
-
-            // Semua role akan butuh daftar OPD untuk dropdown (di view nanti diatur)
-            $data['opd_list'] = $opdModel->getAll();
-            
-            // Ambil data spesifik OPD user (bisa null jika superadmin)
             $data['user_opd'] = $user_opd_id ? $opdModel->findById($user_opd_id) : null;
 
-            // Ambil riwayat surat keluar sesuai role
+            // 5. [PERBAIKAN] Logika untuk mengambil riwayat surat (keluar DAN masuk)
             if ($user_role === 'user' && $user_opd_id) {
                 // User biasa hanya lihat riwayat OPD-nya
                 $data['riwayat_keluar'] = $suratKeluarModel->getHistoryByOpd($user_opd_id);
+                $data['riwayat_masuk'] = $suratMasukModel->getHistoryByOpd($user_opd_id);
             } else {
-                // Admin & Super Admin bisa melihat semua riwayat surat keluar
+                // Admin & Super Admin melihat semua riwayat
                 $data['riwayat_keluar'] = $suratKeluarModel->getAllHistory(); 
+                $data['riwayat_masuk'] = $suratMasukModel->getAllHistory();
             }
 
-            // 5. Buat token CSRF baru setiap kali dashboard dimuat
+            // 6. Buat token CSRF baru
             $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 
-            // 6. Tampilkan view dashboard dan kirim semua data yang sudah disiapkan
+            // 7. Tampilkan view dengan semua data yang sudah disiapkan
             view('surat/dashboard', $data);
 
         } catch (\PDOException $e) {
-            // Tangani jika ada error koneksi atau query database
             die("Error saat memuat dashboard: " . $e->getMessage());
         }
     }
@@ -164,6 +163,64 @@ class SuratController {
         }
 
         redirect('/dashboard');
+    }
+
+    // FUNGSI BARU: Memproses dan menyimpan data dari form agenda surat masuk.
+     
+    public function saveSuratMasuk() {
+        // 1. Cek login dan token CSRF
+        if (!is_logged_in()) redirect('/');
+
+        if (!isset($_POST['csrf_token']) || !hash_equals($_SESSION['csrf_token'], $_POST['csrf_token'])) {
+            set_message('Sesi tidak valid, silakan coba lagi.', 'danger');
+            redirect('/dashboard');
+        }
+
+        // 2. Validasi input yang wajib diisi
+        $required_fields = ['nomor_surat_diterima', 'tanggal_surat', 'tanggal_diterima', 'asal_surat', 'perihal'];
+        foreach ($required_fields as $field) {
+            if (empty($_POST[$field])) {
+                set_message('Semua kolom pada form surat masuk wajib diisi.', 'danger');
+                redirect('/dashboard#surat-masuk'); // Arahkan kembali ke tab yang benar
+            }
+        }
+
+        try {
+            // 3. Siapkan koneksi dan model
+            $pdo = Database::getInstance();
+            $suratMasukModel = new SuratMasuk($pdo);
+
+            // 4. Tentukan OPD penerima berdasarkan role
+            $opd_penerima_id = ($_SESSION['role'] === 'user') ? $_SESSION['opd_id'] : $_POST['opd_penerima_id'];
+            if (empty($opd_penerima_id)) {
+                 set_message('Silakan pilih OPD penerima.', 'danger');
+                 redirect('/dashboard#surat-masuk');
+            }
+
+            // 5. Siapkan data untuk disimpan
+            $data_to_save = [
+                'nomor_surat_diterima' => $_POST['nomor_surat_diterima'],
+                'tanggal_surat'        => $_POST['tanggal_surat'],
+                'tanggal_diterima'     => $_POST['tanggal_diterima'],
+                'asal_surat'           => $_POST['asal_surat'],
+                'perihal'              => $_POST['perihal'],
+                'opd_penerima_id'      => $opd_penerima_id,
+                'dicatat_oleh_id'      => $_SESSION['user_id']
+            ];
+
+            // 6. Simpan data dan berikan notifikasi
+            if ($suratMasukModel->create($data_to_save)) {
+                set_message("Surat masuk berhasil dicatat dalam agenda.", 'success');
+            } else {
+                set_message('Gagal menyimpan data surat masuk ke database.', 'danger');
+            }
+
+        } catch (\PDOException $e) {
+            set_message("Error database: " . $e->getMessage(), 'danger');
+        }
+
+        // 7. Arahkan kembali ke dashboard
+        redirect('/dashboard#surat-masuk');
     }
 }
 
